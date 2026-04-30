@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>起风了 · 周深 — Learn Chinese From Songs</title>
+<style>
+  :root{
+    --c-sub:#10b981;     /* 主语 / Subject - green */
+    --c-adj:#eab308;     /* 形容词 / Adjective - yellow */
+    --c-verb:#ef4444;    /* 动词 / Verb - red */
+    --c-obj:#a855f7;     /* 宾语 / Object - purple */
+    --c-other:#3b82f6;   /* 其他 / Other - blue */
+    --bg1:#fef9f3;
+    --bg2:#eef6ff;
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --card:#ffffff;
+    --line:#e5e7eb;
+    --accent:#0ea5e9;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:linear-gradient(135deg,var(--bg1),var(--bg2));color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+
+  /* HERO */
+  .hero{
+    background:linear-gradient(135deg,#0ea5e9,#8b5cf6);
+    color:#fff;border-radius:24px;padding:28px 28px;margin-bottom:22px;
+    box-shadow:0 18px 40px rgba(14,165,233,.25);position:relative;overflow:hidden
+  }
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;background:radial-gradient(circle,rgba(255,255,255,.25),transparent 60%);border-radius:50%}
+  .hero h1{margin:0 0 4px;font-size:34px;letter-spacing:.04em}
+  .hero .sub{opacity:.9;font-size:15px}
+  .pinyin-title{font-size:18px;opacity:.95;margin:6px 0 0}
+  .hero .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .pill{background:rgba(255,255,255,.18);backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px;font-size:13px}
+  .play-all{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0ea5e9;border:none;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+  .play-all:hover{transform:translateY(-1px)}
+
+  /* CARDS */
+  .card{background:var(--card);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 8px 24px rgba(15,23,42,.06);border:1px solid var(--line)}
+  .card h2{margin:0 0 12px;font-size:20px;display:flex;align-items:center;gap:8px}
+  .card h2 .dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+  .muted{color:var(--muted);font-size:14px}
+
+  /* LEGEND */
+  .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .legend .item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#fafafa;border:1px solid var(--line);font-size:14px}
+  .swatch{width:14px;height:14px;border-radius:4px}
+  .sw-sub{background:var(--c-sub)}
+  .sw-adj{background:var(--c-adj)}
+  .sw-verb{background:var(--c-verb)}
+  .sw-obj{background:var(--c-obj)}
+  .sw-other{background:var(--c-other)}
+
+  /* COLORED WORDS */
+  ruby{margin:0 2px}
+  rt{font-size:.55em;color:var(--muted);font-weight:500;letter-spacing:.02em}
+  .w{padding:2px 4px;border-radius:6px;transition:transform .12s ease, background .12s ease}
+  .w:hover{transform:translateY(-1px)}
+  .pos-sub{color:var(--c-sub);background:rgba(16,185,129,.10)}
+  .pos-adj{color:#a16207;background:rgba(234,179,8,.18)}
+  .pos-verb{color:var(--c-verb);background:rgba(239,68,68,.10)}
+  .pos-obj{color:var(--c-obj);background:rgba(168,85,247,.10)}
+  .pos-other{color:var(--c-other);background:rgba(59,130,246,.08)}
+
+  /* LYRIC LINE */
+  .verse{margin:14px 0 18px;padding:14px 14px 14px 16px;border-left:4px solid var(--accent);background:#fbfdff;border-radius:8px}
+  .verse h3{margin:0 0 10px;font-size:14px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+  .line{display:flex;align-items:flex-start;gap:10px;padding:8px 6px;border-bottom:1px dashed #eef2f7}
+  .line:last-child{border-bottom:none}
+  .speak{flex-shrink:0;background:#0ea5e9;color:#fff;border:none;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(14,165,233,.25)}
+  .speak:hover{background:#0284c7}
+  .speak.small{width:28px;height:28px;font-size:12px}
+  .ch{font-size:24px;line-height:2.2}
+  .en{display:block;color:var(--muted);font-size:13.5px;margin-top:2px;font-style:italic}
+  .en .pos-sub,.en .pos-adj,.en .pos-verb,.en .pos-obj,.en .pos-other{
+    padding:1px 4px;border-radius:5px;font-weight:600
+  }
+
+  /* PHRASE CARDS */
+  .phrases{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .phrase{border:1px solid var(--line);border-radius:14px;padding:14px;background:linear-gradient(180deg,#ffffff,#fafafa)}
+  .phrase .head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .phrase .term{font-size:24px;font-weight:700}
+  .phrase .py{color:var(--muted);font-size:13px;margin-top:2px}
+  .phrase .meaning{margin:8px 0 6px;font-size:14px}
+  .phrase .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;background:#eef2ff;color:#4338ca;margin-left:6px;vertical-align:middle}
+  .phrase .tag.idiom{background:#fef3c7;color:#92400e}
+  .phrase .ex{background:#f8fafc;border:1px dashed #e2e8f0;border-radius:10px;padding:10px;margin-top:8px;font-size:14px}
+  .phrase .ex .ex-row{display:flex;gap:8px;align-items:center}
+  .phrase .ex .ex-en{display:block;color:var(--muted);font-size:12.5px;margin-top:4px;font-style:italic}
+
+  /* TIPS */
+  .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+  .tip{padding:12px;border-radius:12px;background:#f0f9ff;border:1px solid #bae6fd;font-size:13.5px}
+
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px}
+  @media (max-width:600px){
+    .ch{font-size:21px}
+    .hero h1{font-size:28px}
+    .phrase .term{font-size:21px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <h1>起风了 <span style="opacity:.85">· The Wind Rises</span></h1>
+    <div class="pinyin-title">Qǐ fēng le</div>
+    <div class="sub">演唱 / Singer: 周深 (Zhōu Shēn)　原唱 / Original: 买辣椒也用券　作词 / Lyrics: 米果</div>
+    <div class="row">
+      <span class="pill">HSK 3 – HSK 5</span>
+      <span class="pill">Pop · 流行</span>
+      <span class="pill">Theme · 青春 · 怀旧 · 风</span>
+    </div>
+    <button class="play-all" onclick="speakAll()">▶ Play full song (line by line)</button>
+  </header>
+
+  <!-- HOW TO USE -->
+  <section class="card">
+    <h2><span class="dot"></span>使用方法 · How to use this page</h2>
+    <div class="tips">
+      <div class="tip"><b>① 听 (Listen)</b><br/>Click the 🔊 button next to any line or phrase to hear it spoken in Mandarin.</div>
+      <div class="tip"><b>② 看 (Read)</b><br/>Pinyin sits above every word. Hover a colored word to see it lift slightly.</div>
+      <div class="tip"><b>③ 学 (Learn)</b><br/>Colors show grammar role. Memorize the legend below.</div>
+      <div class="tip"><b>④ 用 (Use)</b><br/>Each phrase card has a real-life example sentence Chinese people actually say.</div>
+    </div>
+  </section>
+
+  <!-- COLOR LEGEND -->
+  <section class="card">
+    <h2><span class="dot"></span>颜色说明 · Color Legend (Grammar Role)</h2>
+    <div class="legend">
+      <div class="item"><span class="swatch sw-sub"></span><b>Subject 主语</b> — green</div>
+      <div class="item"><span class="swatch sw-adj"></span><b>Adjective 形容词</b> — yellow</div>
+      <div class="item"><span class="swatch sw-verb"></span><b>Verb 动词</b> — red</div>
+      <div class="item"><span class="swatch sw-obj"></span><b>Object 宾语</b> — purple</div>
+      <div class="item"><span class="swatch sw-other"></span><b>Other 其他</b> — blue (adverbs, particles, conjunctions, time)</div>
+    </div>
+    <p class="muted" style="margin:10px 0 0">Tip · 提示: In Chinese poetry, a word's role can shift between lines. The colors here reflect each word's role <i>in this song</i>.</p>
+  </section>
+
+  <!-- LYRICS -->
+  <section class="card">
+    <h2><span class="dot"></span>歌词 · Full Lyrics (with pinyin & translation)</h2>
+
+    <!-- VERSE 1 -->
+    <div class="verse">
+      <h3>Verse 1 · 第一段</h3>
+
+      <div class="line">
+        <button class="speak" onclick="say('这一路上走走停停')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-other">这<rt>zhè</rt></ruby>
+            <ruby class="w pos-other">一路上<rt>yī lù shàng</rt></ruby>
+            <ruby class="w pos-verb">走走停停<rt>zǒu zǒu tíng tíng</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-other">All along this</span> <span class="pos-other">road</span>, <span class="pos-verb">walking and stopping</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('顺着少年漂流的痕迹')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-other">顺着<rt>shùn zhe</rt></ruby>
+            <ruby class="w pos-sub">少年<rt>shào nián</rt></ruby>
+            <ruby class="w pos-verb">漂流<rt>piāo liú</rt></ruby>
+            <ruby class="w pos-other">的<rt>de</rt></ruby>
+            <ruby class="w pos-obj">痕迹<rt>hén jì</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-other">Following</span> the <span class="pos-verb">drifting</span> <span class="pos-obj">traces</span> of my <span class="pos-sub">youth</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('迈出车站的前一刻')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-verb">迈出<rt>mài chū</rt></ruby>
+            <ruby class="w pos-obj">车站<rt>chē zhàn</rt></ruby>
+            <ruby class="w pos-other">的<rt>de</rt></ruby>
+            <ruby class="w pos-other">前一刻<rt>qián yī kè</rt></ruby>
+          </div>
+          <span class="en">The <span class="pos-other">moment just before</span> <span class="pos-verb">stepping out</span> of the <span class="pos-obj">station</span>,</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('竟有些犹豫')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-other">竟<rt>jìng</rt></ruby>
+            <ruby class="w pos-other">有些<rt>yǒu xiē</rt></ruby>
+            <ruby class="w pos-adj">犹豫<rt>yóu yù</rt></ruby>
+          </div>
+          <span class="en">I felt, <span class="pos-other">unexpectedly</span>, <span class="pos-other">a little</span> <span class="pos-adj">hesitant</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('不禁笑这近乡情怯')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-other">不禁<rt>bù jīn</rt></ruby>
+            <ruby class="w pos-verb">笑<rt>xiào</rt></ruby>
+            <ruby class="w pos-other">这<rt>zhè</rt></ruby>
+            <ruby class="w pos-obj">近乡情怯<rt>jìn xiāng qíng qiè</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-other">Couldn't help</span> <span class="pos-verb">laughing</span> at this <span class="pos-obj">"fear of returning home"</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('仍无可避免')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-other">仍<rt>réng</rt></ruby>
+            <ruby class="w pos-adj">无可避免<rt>wú kě bì miǎn</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-other">Still</span>, it was <span class="pos-adj">unavoidable</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('而长野的天依旧那么暖')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-other">而<rt>ér</rt></ruby>
+            <ruby class="w pos-sub">长野<rt>cháng yě</rt></ruby>
+            <ruby class="w pos-other">的<rt>de</rt></ruby>
+            <ruby class="w pos-sub">天<rt>tiān</rt></ruby>
+            <ruby class="w pos-other">依旧<rt>yī jiù</rt></ruby>
+            <ruby class="w pos-other">那么<rt>nà me</rt></ruby>
+            <ruby class="w pos-adj">暖<rt>nuǎn</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-other">And</span> the <span class="pos-sub">sky</span> over <span class="pos-sub">Nagano</span> is <span class="pos-other">still just as</span> <span class="pos-adj">warm</span>.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHORUS 1 -->
+    <div class="verse">
+      <h3>Chorus · 副歌</h3>
+
+      <div class="line">
+        <button class="speak" onclick="say('风吹起了从前')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-sub">风<rt>fēng</rt></ruby>
+            <ruby class="w pos-verb">吹起<rt>chuī qǐ</rt></ruby>
+            <ruby class="w pos-other">了<rt>le</rt></ruby>
+            <ruby class="w pos-obj">从前<rt>cóng qián</rt></ruby>
+          </div>
+          <span class="en">The <span class="pos-sub">wind</span> <span class="pos-verb">blows up</span> the <span class="pos-obj">old days</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('从前初识这世间')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-other">从前<rt>cóng qián</rt></ruby>
+            <ruby class="w pos-verb">初识<rt>chū shí</rt></ruby>
+            <ruby class="w pos-other">这<rt>zhè</rt></ruby>
+            <ruby class="w pos-obj">世间<rt>shì jiān</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-other">Back when</span> I <span class="pos-verb">first knew</span> this <span class="pos-obj">world</span>,</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('万般流连')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-verb">万般流连<rt>wàn bān liú lián</rt></ruby>
+          </div>
+          <span class="en">I <span class="pos-verb">lingered over everything</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('看着天边似在眼前')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-verb">看着<rt>kàn zhe</rt></ruby>
+            <ruby class="w pos-obj">天边<rt>tiān biān</rt></ruby>
+            <ruby class="w pos-other">似<rt>sì</rt></ruby>
+            <ruby class="w pos-other">在<rt>zài</rt></ruby>
+            <ruby class="w pos-obj">眼前<rt>yǎn qián</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-verb">Looking at</span> the <span class="pos-obj">horizon</span> <span class="pos-other">as if it were right before</span> my <span class="pos-obj">eyes</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('也甘愿赴汤蹈火去走它一遍')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-other">也<rt>yě</rt></ruby>
+            <ruby class="w pos-verb">甘愿<rt>gān yuàn</rt></ruby>
+            <ruby class="w pos-verb">赴汤蹈火<rt>fù tāng dǎo huǒ</rt></ruby>
+            <ruby class="w pos-other">去<rt>qù</rt></ruby>
+            <ruby class="w pos-verb">走<rt>zǒu</rt></ruby>
+            <ruby class="w pos-obj">它<rt>tā</rt></ruby>
+            <ruby class="w pos-other">一遍<rt>yī biàn</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-other">Willingly</span> I'd <span class="pos-verb">walk through fire and water</span> to <span class="pos-verb">live</span> <span class="pos-obj">it</span> <span class="pos-other">once more</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('如今走过这世间')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-other">如今<rt>rú jīn</rt></ruby>
+            <ruby class="w pos-verb">走过<rt>zǒu guò</rt></ruby>
+            <ruby class="w pos-other">这<rt>zhè</rt></ruby>
+            <ruby class="w pos-obj">世间<rt>shì jiān</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-other">Now</span>, having <span class="pos-verb">walked through</span> this <span class="pos-obj">world</span>,</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('万般流连')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-verb">万般流连<rt>wàn bān liú lián</rt></ruby>
+          </div>
+          <span class="en">I still <span class="pos-verb">linger over everything</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('翻过岁月不同侧脸')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-verb">翻过<rt>fān guò</rt></ruby>
+            <ruby class="w pos-obj">岁月<rt>suì yuè</rt></ruby>
+            <ruby class="w pos-adj">不同<rt>bù tóng</rt></ruby>
+            <ruby class="w pos-obj">侧脸<rt>cè liǎn</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-verb">Turning past</span> the many <span class="pos-adj">different</span> <span class="pos-obj">profiles</span> of <span class="pos-obj">time</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('措不及防闯入你的笑颜')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-other">措不及防<rt>cuò bù jí fáng</rt></ruby>
+            <ruby class="w pos-verb">闯入<rt>chuǎng rù</rt></ruby>
+            <ruby class="w pos-other">你的<rt>nǐ de</rt></ruby>
+            <ruby class="w pos-obj">笑颜<rt>xiào yán</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-other">Caught off guard</span>, I <span class="pos-verb">burst into</span> your <span class="pos-obj">smiling face</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('我曾难自拔于世界之大')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-sub">我<rt>wǒ</rt></ruby>
+            <ruby class="w pos-other">曾<rt>céng</rt></ruby>
+            <ruby class="w pos-verb">难自拔<rt>nán zì bá</rt></ruby>
+            <ruby class="w pos-other">于<rt>yú</rt></ruby>
+            <ruby class="w pos-obj">世界之大<rt>shì jiè zhī dà</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-sub">I</span> <span class="pos-other">once</span> <span class="pos-verb">couldn't pull myself away</span> from the <span class="pos-obj">vastness of the world</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('也沉溺于其中梦话')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-other">也<rt>yě</rt></ruby>
+            <ruby class="w pos-verb">沉溺<rt>chén nì</rt></ruby>
+            <ruby class="w pos-other">于<rt>yú</rt></ruby>
+            <ruby class="w pos-other">其中<rt>qí zhōng</rt></ruby>
+            <ruby class="w pos-obj">梦话<rt>mèng huà</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-other">And</span> <span class="pos-verb">drowned in</span> its <span class="pos-obj">dreamy whispers</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('不得真假 不做挣扎 不惧笑话')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-other">不得<rt>bù dé</rt></ruby>
+            <ruby class="w pos-obj">真假<rt>zhēn jiǎ</rt></ruby>
+            <ruby class="w pos-other">不<rt>bù</rt></ruby>
+            <ruby class="w pos-verb">做挣扎<rt>zuò zhēng zhá</rt></ruby>
+            <ruby class="w pos-other">不<rt>bù</rt></ruby>
+            <ruby class="w pos-verb">惧<rt>jù</rt></ruby>
+            <ruby class="w pos-obj">笑话<rt>xiào huà</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-other">Couldn't tell</span> <span class="pos-obj">true from false</span>, <span class="pos-other">didn't</span> <span class="pos-verb">struggle</span>, <span class="pos-other">didn't</span> <span class="pos-verb">fear</span> <span class="pos-obj">being mocked</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('我曾将青春翻涌成她')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-sub">我<rt>wǒ</rt></ruby>
+            <ruby class="w pos-other">曾<rt>céng</rt></ruby>
+            <ruby class="w pos-other">将<rt>jiāng</rt></ruby>
+            <ruby class="w pos-obj">青春<rt>qīng chūn</rt></ruby>
+            <ruby class="w pos-verb">翻涌成<rt>fān yǒng chéng</rt></ruby>
+            <ruby class="w pos-obj">她<rt>tā</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-sub">I</span> <span class="pos-other">once</span> <span class="pos-verb">stirred</span> my <span class="pos-obj">youth</span> into the shape of <span class="pos-obj">her</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('也曾指尖弹出盛夏')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-other">也<rt>yě</rt></ruby>
+            <ruby class="w pos-other">曾<rt>céng</rt></ruby>
+            <ruby class="w pos-sub">指尖<rt>zhǐ jiān</rt></ruby>
+            <ruby class="w pos-verb">弹出<rt>tán chū</rt></ruby>
+            <ruby class="w pos-obj">盛夏<rt>shèng xià</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-other">And once</span>, from my <span class="pos-sub">fingertips</span>, <span class="pos-verb">flicked out</span> <span class="pos-obj">midsummer</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('心之所动 且就随缘去吧')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-sub">心之所动<rt>xīn zhī suǒ dòng</rt></ruby>
+            <ruby class="w pos-other">且就<rt>qiě jiù</rt></ruby>
+            <ruby class="w pos-verb">随缘<rt>suí yuán</rt></ruby>
+            <ruby class="w pos-other">去吧<rt>qù ba</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-sub">What the heart is moved by</span> — <span class="pos-other">just</span> <span class="pos-verb">follow fate</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('逆着光行走 任风吹雨打')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-other">逆着<rt>nì zhe</rt></ruby>
+            <ruby class="w pos-obj">光<rt>guāng</rt></ruby>
+            <ruby class="w pos-verb">行走<rt>xíng zǒu</rt></ruby>
+            <ruby class="w pos-verb">任<rt>rèn</rt></ruby>
+            <ruby class="w pos-obj">风吹雨打<rt>fēng chuī yǔ dǎ</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-other">Against</span> the <span class="pos-obj">light</span> I <span class="pos-verb">walk</span>, <span class="pos-verb">letting</span> the <span class="pos-obj">wind and rain</span> do as they will.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VERSE 2 -->
+    <div class="verse">
+      <h3>Verse 2 · 第二段</h3>
+
+      <div class="line">
+        <button class="speak" onclick="say('短短的路走走停停')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-adj">短短的<rt>duǎn duǎn de</rt></ruby>
+            <ruby class="w pos-sub">路<rt>lù</rt></ruby>
+            <ruby class="w pos-verb">走走停停<rt>zǒu zǒu tíng tíng</rt></ruby>
+          </div>
+          <span class="en">A <span class="pos-adj">short</span> <span class="pos-sub">road</span>, <span class="pos-verb">walked with many stops</span>,</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('也有了几分的距离')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-other">也<rt>yě</rt></ruby>
+            <ruby class="w pos-verb">有了<rt>yǒu le</rt></ruby>
+            <ruby class="w pos-other">几分的<rt>jǐ fēn de</rt></ruby>
+            <ruby class="w pos-obj">距离<rt>jù lí</rt></ruby>
+          </div>
+          <span class="en">has <span class="pos-other">still</span> <span class="pos-verb">gained</span> <span class="pos-other">some</span> <span class="pos-obj">distance</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('不知抚摸的是故事 还是段心情')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-verb">不知<rt>bù zhī</rt></ruby>
+            <ruby class="w pos-verb">抚摸<rt>fǔ mō</rt></ruby>
+            <ruby class="w pos-other">的<rt>de</rt></ruby>
+            <ruby class="w pos-other">是<rt>shì</rt></ruby>
+            <ruby class="w pos-obj">故事<rt>gù shì</rt></ruby>
+            <ruby class="w pos-other">还是<rt>hái shì</rt></ruby>
+            <ruby class="w pos-obj">段心情<rt>duàn xīn qíng</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-verb">I'm not sure</span> if what I'm <span class="pos-verb">touching</span> is a <span class="pos-obj">story</span>, <span class="pos-other">or just</span> a <span class="pos-obj">mood</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('也许期待的不过是与时间为敌')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-other">也许<rt>yě xǔ</rt></ruby>
+            <ruby class="w pos-verb">期待<rt>qī dài</rt></ruby>
+            <ruby class="w pos-other">的不过是<rt>de bù guò shì</rt></ruby>
+            <ruby class="w pos-other">与<rt>yǔ</rt></ruby>
+            <ruby class="w pos-obj">时间<rt>shí jiān</rt></ruby>
+            <ruby class="w pos-verb">为敌<rt>wéi dí</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-other">Maybe</span> what I <span class="pos-verb">hoped for</span> <span class="pos-other">was just</span> to <span class="pos-verb">make an enemy</span> of <span class="pos-obj">time</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('再次看到你 微凉晨光里 笑得很甜蜜')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-other">再次<rt>zài cì</rt></ruby>
+            <ruby class="w pos-verb">看到<rt>kàn dào</rt></ruby>
+            <ruby class="w pos-obj">你<rt>nǐ</rt></ruby>
+            <ruby class="w pos-adj">微凉<rt>wēi liáng</rt></ruby>
+            <ruby class="w pos-obj">晨光<rt>chén guāng</rt></ruby>
+            <ruby class="w pos-other">里<rt>lǐ</rt></ruby>
+            <ruby class="w pos-verb">笑得<rt>xiào de</rt></ruby>
+            <ruby class="w pos-other">很<rt>hěn</rt></ruby>
+            <ruby class="w pos-adj">甜蜜<rt>tián mì</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-verb">Seeing</span> <span class="pos-obj">you</span> <span class="pos-other">again</span>, in the <span class="pos-adj">cool</span> <span class="pos-obj">morning light</span>, <span class="pos-verb">smiling</span> so <span class="pos-adj">sweetly</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('来不及 化作春泥 也要拥抱你')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-verb">来不及<rt>lái bù jí</rt></ruby>
+            <ruby class="w pos-verb">化作<rt>huà zuò</rt></ruby>
+            <ruby class="w pos-obj">春泥<rt>chūn ní</rt></ruby>
+            <ruby class="w pos-other">也要<rt>yě yào</rt></ruby>
+            <ruby class="w pos-verb">拥抱<rt>yōng bào</rt></ruby>
+            <ruby class="w pos-obj">你<rt>nǐ</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-verb">No time</span> to <span class="pos-verb">turn into</span> <span class="pos-obj">spring earth</span> — <span class="pos-other">still</span> I'd <span class="pos-verb">hold</span> <span class="pos-obj">you</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('你深深 烙在我的脑海里')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-sub">你<rt>nǐ</rt></ruby>
+            <ruby class="w pos-adj">深深<rt>shēn shēn</rt></ruby>
+            <ruby class="w pos-verb">烙在<rt>lào zài</rt></ruby>
+            <ruby class="w pos-other">我的<rt>wǒ de</rt></ruby>
+            <ruby class="w pos-obj">脑海<rt>nǎo hǎi</rt></ruby>
+            <ruby class="w pos-other">里<rt>lǐ</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-sub">You</span> are <span class="pos-verb">branded</span> <span class="pos-adj">deeply</span> into my <span class="pos-obj">mind</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('而我将自己 化作了风 吹拂着你')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-other">而<rt>ér</rt></ruby>
+            <ruby class="w pos-sub">我<rt>wǒ</rt></ruby>
+            <ruby class="w pos-other">将<rt>jiāng</rt></ruby>
+            <ruby class="w pos-obj">自己<rt>zì jǐ</rt></ruby>
+            <ruby class="w pos-verb">化作<rt>huà zuò</rt></ruby>
+            <ruby class="w pos-other">了<rt>le</rt></ruby>
+            <ruby class="w pos-obj">风<rt>fēng</rt></ruby>
+            <ruby class="w pos-verb">吹拂<rt>chuī fú</rt></ruby>
+            <ruby class="w pos-other">着<rt>zhe</rt></ruby>
+            <ruby class="w pos-obj">你<rt>nǐ</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-other">And</span> <span class="pos-sub">I</span> have <span class="pos-verb">turned</span> <span class="pos-obj">myself</span> into the <span class="pos-obj">wind</span>, <span class="pos-verb">brushing gently</span> across <span class="pos-obj">you</span>.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OUTRO -->
+    <div class="verse">
+      <h3>Outro · 尾声</h3>
+
+      <div class="line">
+        <button class="speak" onclick="say('晚风吹起你鬓间的白发')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-sub">晚风<rt>wǎn fēng</rt></ruby>
+            <ruby class="w pos-verb">吹起<rt>chuī qǐ</rt></ruby>
+            <ruby class="w pos-other">你<rt>nǐ</rt></ruby>
+            <ruby class="w pos-obj">鬓间<rt>bìn jiān</rt></ruby>
+            <ruby class="w pos-other">的<rt>de</rt></ruby>
+            <ruby class="w pos-obj">白发<rt>bái fà</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-sub">Evening wind</span> <span class="pos-verb">lifts</span> the <span class="pos-obj">white hairs</span> at your <span class="pos-obj">temples</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('抚平回忆留下的疤')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-verb">抚平<rt>fǔ píng</rt></ruby>
+            <ruby class="w pos-obj">回忆<rt>huí yì</rt></ruby>
+            <ruby class="w pos-verb">留下<rt>liú xià</rt></ruby>
+            <ruby class="w pos-other">的<rt>de</rt></ruby>
+            <ruby class="w pos-obj">疤<rt>bā</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-verb">Smoothing over</span> the <span class="pos-obj">scars</span> <span class="pos-obj">memory</span> <span class="pos-verb">left behind</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('你的眼中 明暗交杂 一笑生花')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-other">你的<rt>nǐ de</rt></ruby>
+            <ruby class="w pos-obj">眼中<rt>yǎn zhōng</rt></ruby>
+            <ruby class="w pos-adj">明暗交杂<rt>míng àn jiāo zá</rt></ruby>
+            <ruby class="w pos-verb">一笑生花<rt>yī xiào shēng huā</rt></ruby>
+          </div>
+          <span class="en">In your <span class="pos-obj">eyes</span>, <span class="pos-adj">light and shadow mingle</span> — <span class="pos-verb">one smile, and flowers bloom</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('我仍感叹于世界之大')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-sub">我<rt>wǒ</rt></ruby>
+            <ruby class="w pos-other">仍<rt>réng</rt></ruby>
+            <ruby class="w pos-verb">感叹<rt>gǎn tàn</rt></ruby>
+            <ruby class="w pos-other">于<rt>yú</rt></ruby>
+            <ruby class="w pos-obj">世界之大<rt>shì jiè zhī dà</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-sub">I</span> <span class="pos-other">still</span> <span class="pos-verb">marvel</span> at the <span class="pos-obj">vastness of the world</span>,</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('也沉醉于儿时情话')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-other">也<rt>yě</rt></ruby>
+            <ruby class="w pos-verb">沉醉<rt>chén zuì</rt></ruby>
+            <ruby class="w pos-other">于<rt>yú</rt></ruby>
+            <ruby class="w pos-obj">儿时情话<rt>ér shí qíng huà</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-other">and</span> remain <span class="pos-verb">intoxicated</span> by <span class="pos-obj">childhood sweet words</span>.</span>
+        </div>
+      </div>
+
+      <div class="line">
+        <button class="speak" onclick="say('不剩真假 不做挣扎 凭风吹荡')">🔊</button>
+        <div>
+          <div class="ch">
+            <ruby class="w pos-verb">不剩<rt>bù shèng</rt></ruby>
+            <ruby class="w pos-obj">真假<rt>zhēn jiǎ</rt></ruby>
+            <ruby class="w pos-other">不<rt>bù</rt></ruby>
+            <ruby class="w pos-verb">做挣扎<rt>zuò zhēng zhá</rt></ruby>
+            <ruby class="w pos-verb">凭<rt>píng</rt></ruby>
+            <ruby class="w pos-obj">风吹荡<rt>fēng chuī dàng</rt></ruby>
+          </div>
+          <span class="en"><span class="pos-verb">No</span> <span class="pos-obj">truth or lie</span> left — <span class="pos-other">no</span> <span class="pos-verb">struggle</span> — just <span class="pos-verb">drifting</span> with the <span class="pos-obj">wind</span>.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEY PHRASES & IDIOMS -->
+  <section class="card">
+    <h2><span class="dot"></span>重点词语 · Key Phrases &amp; Idioms (with real-life examples)</h2>
+    <p class="muted" style="margin-top:-4px">These are the phrases Chinese people <i>actually</i> reuse in daily life or in writing. Listen, repeat, then try the example.</p>
+
+    <div class="phrases">
+
+      <!-- 1 -->
+      <div class="phrase">
+        <div class="head">
+          <div>
+            <div class="term">走走停停 <span class="tag">叠词</span></div>
+            <div class="py">zǒu zǒu tíng tíng</div>
+          </div>
+          <button class="speak small" onclick="say('走走停停')">🔊</button>
+        </div>
+        <div class="meaning"><b>Meaning:</b> to walk and stop, to advance bit by bit (often a journey or progress that is slow / hesitant).</div>
+        <div class="ex">
+          <div class="ex-row">
+            <button class="speak small" onclick="say('我们一边逛一边走走停停，花了三个小时才到山顶。')">🔊</button>
+            <span>我们一边逛一边<b>走走停停</b>，花了三个小时才到山顶。</span>
+          </div>
+          <span class="ex-en">Wǒmen yībiān guàng yībiān zǒu zǒu tíng tíng, huā le sān gè xiǎoshí cái dào shāndǐng. — We strolled, stopping and starting, and it took three hours to reach the summit.</span>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="phrase">
+        <div class="head">
+          <div>
+            <div class="term">近乡情怯 <span class="tag idiom">成语</span></div>
+            <div class="py">jìn xiāng qíng qiè</div>
+          </div>
+          <button class="speak small" onclick="say('近乡情怯')">🔊</button>
+        </div>
+        <div class="meaning"><b>Meaning:</b> the bittersweet, anxious feeling of returning to one's hometown after a long absence — happy yet afraid of what has changed.</div>
+        <div class="ex">
+          <div class="ex-row">
+            <button class="speak small" onclick="say('十年没回家，到了村口我才明白什么叫近乡情怯。')">🔊</button>
+            <span>十年没回家，到了村口我才明白什么叫<b>近乡情怯</b>。</span>
+          </div>
+          <span class="ex-en">Shí nián méi huí jiā, dào le cūn kǒu wǒ cái míngbái shénme jiào jìn xiāng qíng qiè. — Ten years away, and only at the village gate did I understand what "near-home heart-fear" means.</span>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="phrase">
+        <div class="head">
+          <div>
+            <div class="term">无可避免 <span class="tag idiom">成语</span></div>
+            <div class="py">wú kě bì miǎn</div>
+          </div>
+          <button class="speak small" onclick="say('无可避免')">🔊</button>
+        </div>
+        <div class="meaning"><b>Meaning:</b> unavoidable; cannot be helped. Used in formal speech, news, and essays.</div>
+        <div class="ex">
+          <div class="ex-row">
+            <button class="speak small" onclick="say('技术的发展会带来无可避免的变化。')">🔊</button>
+            <span>技术的发展会带来<b>无可避免</b>的变化。</span>
+          </div>
+          <span class="ex-en">Jìshù de fāzhǎn huì dài lái wú kě bì miǎn de biànhuà. — Technological progress brings unavoidable change.</span>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="phrase">
+        <div class="head">
+          <div>
+            <div class="term">万般流连 <span class="tag idiom">书面</span></div>
+            <div class="py">wàn bān liú lián</div>
+          </div>
+          <button class="speak small" onclick="say('万般流连')">🔊</button>
+        </div>
+        <div class="meaning"><b>Meaning:</b> to be reluctant to leave; lingering with deep affection. <i>流连</i> alone is everyday; <i>万般流连</i> is poetic.</div>
+        <div class="ex">
+          <div class="ex-row">
+            <button class="speak small" onclick="say('美景让人流连忘返。')">🔊</button>
+            <span>美景让人<b>流连</b>忘返。</span>
+          </div>
+          <span class="ex-en">Měijǐng ràng rén liúlián wàng fǎn. — The beautiful scenery makes people linger and forget to return. (very common)</span>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="phrase">
+        <div class="head">
+          <div>
+            <div class="term">赴汤蹈火 <span class="tag idiom">成语</span></div>
+            <div class="py">fù tāng dǎo huǒ</div>
+          </div>
+          <button class="speak small" onclick="say('赴汤蹈火')">🔊</button>
+        </div>
+        <div class="meaning"><b>Meaning:</b> "to go through boiling water and tread on fire" — to do anything, no matter how dangerous, for someone.</div>
+        <div class="ex">
+          <div class="ex-row">
+            <button class="speak small" onclick="say('为了朋友，我赴汤蹈火也在所不辞。')">🔊</button>
+            <span>为了朋友，我<b>赴汤蹈火</b>也在所不辞。</span>
+          </div>
+          <span class="ex-en">Wèile péngyǒu, wǒ fù tāng dǎo huǒ yě zàisuǒ-bùcí. — For my friends, I'd go through fire and water without hesitation.</span>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="phrase">
+        <div class="head">
+          <div>
+            <div class="term">措不及防 <span class="tag idiom">成语</span></div>
+            <div class="py">cuò bù jí fáng</div>
+          </div>
+          <button class="speak small" onclick="say('措不及防')">🔊</button>
+        </div>
+        <div class="meaning"><b>Meaning:</b> caught off guard, with no time to react. (More common form: <b>措手不及</b> cuò shǒu bù jí.)</div>
+        <div class="ex">
+          <div class="ex-row">
+            <button class="speak small" onclick="say('这场暴雨来得太突然，让大家措手不及。')">🔊</button>
+            <span>这场暴雨来得太突然，让大家<b>措手不及</b>。</span>
+          </div>
+          <span class="ex-en">Zhè chǎng bàoyǔ lái de tài tūrán, ràng dàjiā cuò shǒu bù jí. — The storm came so suddenly, everyone was caught off guard.</span>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="phrase">
+        <div class="head">
+          <div>
+            <div class="term">难自拔 <span class="tag">书面</span></div>
+            <div class="py">nán zì bá</div>
+          </div>
+          <button class="speak small" onclick="say('难自拔')">🔊</button>
+        </div>
+        <div class="meaning"><b>Meaning:</b> hard to extricate oneself (from feelings, habits, or addictions). Common form: <b>无法自拔</b>.</div>
+        <div class="ex">
+          <div class="ex-row">
+            <button class="speak small" onclick="say('他迷上了短视频，简直无法自拔。')">🔊</button>
+            <span>他迷上了短视频，简直<b>无法自拔</b>。</span>
+          </div>
+          <span class="ex-en">Tā mí shàng le duǎn shìpín, jiǎnzhí wú fǎ zì bá. — He's hooked on short videos and just can't pull himself out.</span>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="phrase">
+        <div class="head">
+          <div>
+            <div class="term">沉溺 / 沉醉 <span class="tag">动词</span></div>
+            <div class="py">chén nì &nbsp;/&nbsp; chén zuì</div>
+          </div>
+          <button class="speak small" onclick="say('沉溺，沉醉')">🔊</button>
+        </div>
+        <div class="meaning"><b>Meaning:</b> 沉溺 = to indulge in (often negative — addiction). 沉醉 = to be intoxicated by (often positive — beauty, music).</div>
+        <div class="ex">
+          <div class="ex-row">
+            <button class="speak small" onclick="say('不要沉溺于过去，要沉醉于现在的美好。')">🔊</button>
+            <span>不要<b>沉溺</b>于过去，要<b>沉醉</b>于现在的美好。</span>
+          </div>
+          <span class="ex-en">Bùyào chén nì yú guòqù, yào chén zuì yú xiànzài de měihǎo. — Don't drown in the past; be intoxicated by the beauty of now.</span>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="phrase">
+        <div class="head">
+          <div>
+            <div class="term">随缘 <span class="tag">日常</span></div>
+            <div class="py">suí yuán</div>
+          </div>
+          <button class="speak small" onclick="say('随缘')">🔊</button>
+        </div>
+        <div class="meaning"><b>Meaning:</b> "let fate decide" — go with the flow. Originally a Buddhist term, today extremely common in chat (dating, jobs, life choices).</div>
+        <div class="ex">
+          <div class="ex-row">
+            <button class="speak small" onclick="say('找对象的事，我现在随缘了。')">🔊</button>
+            <span>找对象的事，我现在<b>随缘</b>了。</span>
+          </div>
+          <span class="ex-en">Zhǎo duìxiàng de shì, wǒ xiànzài suí yuán le. — As for finding a partner, I'm just going with the flow now. (very natural in spoken Chinese)</span>
+        </div>
+      </div>
+
+      <!-- 10 -->
+      <div class="phrase">
+        <div class="head">
+          <div>
+            <div class="term">任风吹雨打 <span class="tag idiom">习语</span></div>
+            <div class="py">rèn fēng chuī yǔ dǎ</div>
+          </div>
+          <button class="speak small" onclick="say('任风吹雨打')">🔊</button>
+        </div>
+        <div class="meaning"><b>Meaning:</b> "let the wind blow and the rain beat" — let hardship come, I won't be moved. <i>任 (rèn) = "let / no matter"</i>.</div>
+        <div class="ex">
+          <div class="ex-row">
+            <button class="speak small" onclick="say('不管别人怎么说，我都任风吹雨打，做我自己。')">🔊</button>
+            <span>不管别人怎么说，我都<b>任风吹雨打</b>，做我自己。</span>
+          </div>
+          <span class="ex-en">Bùguǎn biérén zěnme shuō, wǒ dōu rèn fēng chuī yǔ dǎ, zuò wǒ zìjǐ. — No matter what others say, let it all rain on me — I'll be myself.</span>
+        </div>
+      </div>
+
+      <!-- 11 -->
+      <div class="phrase">
+        <div class="head">
+          <div>
+            <div class="term">化作 <span class="tag">动词</span></div>
+            <div class="py">huà zuò</div>
+          </div>
+          <button class="speak small" onclick="say('化作')">🔊</button>
+        </div>
+        <div class="meaning"><b>Meaning:</b> to transform into / turn into. Slightly literary; common in songs, novels, and formal writing.</div>
+        <div class="ex">
+          <div class="ex-row">
+            <button class="speak small" onclick="say('泪水化作了笑容。')">🔊</button>
+            <span>泪水<b>化作</b>了笑容。</span>
+          </div>
+          <span class="ex-en">Lèishuǐ huà zuò le xiàoróng. — Tears turned into a smile.</span>
+        </div>
+      </div>
+
+      <!-- 12 -->
+      <div class="phrase">
+        <div class="head">
+          <div>
+            <div class="term">拥抱 <span class="tag">动词</span></div>
+            <div class="py">yōng bào</div>
+          </div>
+          <button class="speak small" onclick="say('拥抱')">🔊</button>
+        </div>
+        <div class="meaning"><b>Meaning:</b> to embrace / hug — both literally (a hug) and figuratively (to embrace change, the future, etc.).</div>
+        <div class="ex">
+          <div class="ex-row">
+            <button class="speak small" onclick="say('我们要勇敢地拥抱变化。')">🔊</button>
+            <span>我们要勇敢地<b>拥抱</b>变化。</span>
+          </div>
+          <span class="ex-en">Wǒmen yào yǒnggǎn de yōng bào biànhuà. — We must bravely embrace change. (extremely common in business / motivational Chinese)</span>
+        </div>
+      </div>
+
+      <!-- 13 -->
+      <div class="phrase">
+        <div class="head">
+          <div>
+            <div class="term">烙在脑海里 <span class="tag">习语</span></div>
+            <div class="py">lào zài nǎo hǎi lǐ</div>
+          </div>
+          <button class="speak small" onclick="say('烙在脑海里')">🔊</button>
+        </div>
+        <div class="meaning"><b>Meaning:</b> "branded into the mind" — unforgettable. <i>脑海 (nǎo hǎi) = "brain-sea" = one's memory/mind</i>.</div>
+        <div class="ex">
+          <div class="ex-row">
+            <button class="speak small" onclick="say('那一幕深深地烙在我的脑海里。')">🔊</button>
+            <span>那一幕深深地<b>烙在我的脑海里</b>。</span>
+          </div>
+          <span class="ex-en">Nà yī mù shēn shēn de lào zài wǒ de nǎo hǎi lǐ. — That scene is burned deep into my mind.</span>
+        </div>
+      </div>
+
+      <!-- 14 -->
+      <div class="phrase">
+        <div class="head">
+          <div>
+            <div class="term">青春 <span class="tag">名词</span></div>
+            <div class="py">qīng chūn</div>
+          </div>
+          <button class="speak small" onclick="say('青春')">🔊</button>
+        </div>
+        <div class="meaning"><b>Meaning:</b> youth (the stage of life, age 15–25 roughly). A core word in modern Chinese pop culture and slogans.</div>
+        <div class="ex">
+          <div class="ex-row">
+            <button class="speak small" onclick="say('青春只有一次，要活得精彩。')">🔊</button>
+            <span><b>青春</b>只有一次，要活得精彩。</span>
+          </div>
+          <span class="ex-en">Qīngchūn zhǐyǒu yīcì, yào huó de jīngcǎi. — Youth comes only once — live it brilliantly.</span>
+        </div>
+      </div>
+
+      <!-- 15 -->
+      <div class="phrase">
+        <div class="head">
+          <div>
+            <div class="term">岁月 <span class="tag">名词</span></div>
+            <div class="py">suì yuè</div>
+          </div>
+          <button class="speak small" onclick="say('岁月')">🔊</button>
+        </div>
+        <div class="meaning"><b>Meaning:</b> the years; time as it passes — slightly poetic, very common in songs, essays, and casual reflections.</div>
+        <div class="ex">
+          <div class="ex-row">
+            <button class="speak small" onclick="say('岁月不饶人。')">🔊</button>
+            <span><b>岁月</b>不饶人。</span>
+          </div>
+          <span class="ex-en">Suìyuè bù ráo rén. — Time spares no one. (a famous Chinese saying)</span>
+        </div>
+      </div>
+
+      <!-- 16 -->
+      <div class="phrase">
+        <div class="head">
+          <div>
+            <div class="term">心之所动 <span class="tag idiom">书面</span></div>
+            <div class="py">xīn zhī suǒ dòng</div>
+          </div>
+          <button class="speak small" onclick="say('心之所动')">🔊</button>
+        </div>
+        <div class="meaning"><b>Meaning:</b> "that which the heart is moved by" — what you truly love. Often paired in writing with <i>且就随缘</i>.</div>
+        <div class="ex">
+          <div class="ex-row">
+            <button class="speak small" onclick="say('心之所动，便是方向。')">🔊</button>
+            <span><b>心之所动</b>，便是方向。</span>
+          </div>
+          <span class="ex-en">Xīn zhī suǒ dòng, biàn shì fāngxiàng. — Whatever moves the heart — that is your direction. (popular as a personal motto)</span>
+        </div>
+      </div>
+
+      <!-- 17 -->
+      <div class="phrase">
+        <div class="head">
+          <div>
+            <div class="term">来不及 <span class="tag">日常</span></div>
+            <div class="py">lái bù jí</div>
+          </div>
+          <button class="speak small" onclick="say('来不及')">🔊</button>
+        </div>
+        <div class="meaning"><b>Meaning:</b> "no time left to do something" — used dozens of times a day in spoken Chinese.</div>
+        <div class="ex">
+          <div class="ex-row">
+            <button class="speak small" onclick="say('快点儿，再不走就来不及了！')">🔊</button>
+            <span>快点儿，再不走就<b>来不及</b>了！</span>
+          </div>
+          <span class="ex-en">Kuài diǎnr, zài bù zǒu jiù lái bù jí le! — Hurry up, if we don't leave now we won't make it!</span>
+        </div>
+      </div>
+
+      <!-- 18 -->
+      <div class="phrase">
+        <div class="head">
+          <div>
+            <div class="term">一笑生花 <span class="tag idiom">书面</span></div>
+            <div class="py">yī xiào shēng huā</div>
+          </div>
+          <button class="speak small" onclick="say('一笑生花')">🔊</button>
+        </div>
+        <div class="meaning"><b>Meaning:</b> "one smile and flowers bloom" — a smile so beautiful it brings the world alive. Mostly poetic / song lyrics.</div>
+        <div class="ex">
+          <div class="ex-row">
+            <button class="speak small" onclick="say('她一笑生花，整个房间都亮了起来。')">🔊</button>
+            <span>她<b>一笑生花</b>，整个房间都亮了起来。</span>
+          </div>
+          <span class="ex-en">Tā yī xiào shēng huā, zhěnggè fángjiān dōu liàng le qǐlái. — One smile from her, and the whole room lit up.</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COMMON SENTENCE PATTERNS -->
+  <section class="card">
+    <h2><span class="dot"></span>常用句型 · Sentence Patterns from this song</h2>
+    <div class="phrases">
+      <div class="phrase">
+        <div class="head"><div><div class="term">曾 + Verb</div><div class="py">céng …</div></div></div>
+        <div class="meaning"><b>"Once / formerly did ___."</b> A literary way to mark past experience. In daily speech use 以前 or 过.</div>
+        <div class="ex">
+          <div class="ex-row"><button class="speak small" onclick="say('我曾去过北京。')">🔊</button><span>我<b>曾</b>去过北京。 — I once went to Beijing.</span></div>
+        </div>
+      </div>
+
+      <div class="phrase">
+        <div class="head"><div><div class="term">将 + Object + Verb</div><div class="py">jiāng …</div></div></div>
+        <div class="meaning"><b>The 把-style construction in formal Chinese.</b> "我将青春翻涌成她" = 我把青春翻涌成她.</div>
+        <div class="ex">
+          <div class="ex-row"><button class="speak small" onclick="say('请将文件放在桌上。')">🔊</button><span>请<b>将</b>文件<b>放</b>在桌上。 — Please place the document on the desk. (formal)</span></div>
+        </div>
+      </div>
+
+      <div class="phrase">
+        <div class="head"><div><div class="term">于 + Noun</div><div class="py">yú …</div></div></div>
+        <div class="meaning"><b>"At / in / from ___"</b> — formal preposition. "沉醉于音乐" = lost in music. Used everywhere in news headlines and lyrics.</div>
+        <div class="ex">
+          <div class="ex-row"><button class="speak small" onclick="say('他出生于2000年。')">🔊</button><span>他出生<b>于</b>2000年。 — He was born in the year 2000.</span></div>
+        </div>
+      </div>
+
+      <div class="phrase">
+        <div class="head"><div><div class="term">任 + Subject + Verb</div><div class="py">rèn …</div></div></div>
+        <div class="meaning"><b>"Let ___ do as it will"</b> — concession; surrender to circumstance. Famous: 任风吹雨打.</div>
+        <div class="ex">
+          <div class="ex-row"><button class="speak small" onclick="say('任他怎么说，我都不在乎。')">🔊</button><span><b>任</b>他怎么说，我都不在乎。 — Let him say what he likes, I don't care.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEACHER NOTE -->
+  <section class="card">
+    <h2><span class="dot"></span>老师的话 · A note from your teacher</h2>
+    <p>
+      《起风了》is a perfect song for intermediate learners because the lyrics blend everyday spoken words (走、笑、拥抱、来不及) with classical-flavor expressions (将、于、曾、任). Sing it once, then come back tomorrow and try to read each line <i>without</i> the pinyin — that's how the colors will start to "stick" in your memory.
+    </p>
+    <p class="muted">学一首歌，等于学一百个句子。 (Learning one song is worth a hundred sentences.) ✨</p>
+  </section>
+
+  <footer>Made for Sokheng · Learn Chinese From Songs · 起风了 by 周深</footer>
+</div>
+
+<script>
+  // Web Speech API (Chinese voice). Most browsers ship a zh-CN voice.
+  let zhVoice = null;
+  function pickVoice(){
+    const voices = speechSynthesis.getVoices();
+    zhVoice =
+      voices.find(v => v.lang === 'zh-CN') ||
+      voices.find(v => v.lang && v.lang.startsWith('zh')) ||
+      null;
+  }
+  if (typeof speechSynthesis !== 'undefined'){
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+
+  function say(text){
+    if (typeof speechSynthesis === 'undefined') {
+      alert('Sorry, your browser does not support speech.');
+      return;
+    }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-CN';
+    u.rate = 0.85;   // slower = better for learners
+    u.pitch = 1.0;
+    if (zhVoice) u.voice = zhVoice;
+    speechSynthesis.speak(u);
+  }
+
+  function speakAll(){
+    if (typeof speechSynthesis === 'undefined') return;
+    speechSynthesis.cancel();
+    const lines = Array.from(document.querySelectorAll('.line .ch')).map(el => el.innerText.replace(/\s+/g,''));
+    let i = 0;
+    function next(){
+      if (i >= lines.length) return;
+      const u = new SpeechSynthesisUtterance(lines[i]);
+      u.lang = 'zh-CN'; u.rate = 0.85;
+      if (zhVoice) u.voice = zhVoice;
+      u.onend = () => { i++; setTimeout(next, 350); };
+      speechSynthesis.speak(u);
+    }
+    next();
+  }
+</script>
+</body>
+</html>
